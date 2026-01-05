@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADI WEB DEVELOPMENT</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#0f172a;
+  --bg-alt:#111827;
+  --text:#e5e7eb;
+  --accent:#38bdf8;
+}
+
+.light{
+  --bg:#ffffff;
+  --bg-alt:#f1f5f9;
+  --text:#111827;
+  --accent:#2563eb;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background: black;
+  color:var(--text);
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:var(--bg-alt);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+  z-index:1000;
+}
+
+nav{
+  display:flex;
+  gap:20px;
+}
+
+nav a{
+  color:var(--text);
+  text-decoration:none;
+}
+
+/* HAMBURGER */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+}
+
+.hamburger span{
+  width:25px;
+  height:3px;
+  background:var(--text);
+}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+  nav{
+    position:fixed;
+    top:70px;
+    right:-100%;
+    flex-direction:column;
+    background:var(--bg-alt);
+    width:250px;
+    height:100vh;
+    padding:30px;
+    transition:.3s;
+  }
+  nav.active{
+    right:0;
+  }
+  .hamburger{
+    display:flex;
+  }
+}
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  padding:120px 8% 60px;
+}
+
+/* HOME */
+.home{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  flex-wrap:wrap;
+}
+
+.home-text>*{
+  opacity:0;
+  animation:fadeUp 0.6s forwards;
+}
+
+.home-text>*:nth-child(1){animation-delay:.2s}
+.home-text>*:nth-child(2){animation-delay:.4s}
+.home-text>*:nth-child(3){animation-delay:.6s}
+.home-text>*:nth-child(4){animation-delay:.8s}
+
+@keyframes fadeUp{
+  from{transform:translateY(30px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+.socials a{
+  font-size:22px;
+  color:var(--accent);
+  margin-right:15px;
+}
+
+/* IMAGE CIRCLE */
+.circle{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  padding:5px;
+  background:conic-gradient(var(--accent),#22c55e,#eab308,#ec4899,var(--accent));
+  animation:spin 5s linear infinite;
+}
+
+.circle img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:12px 25px;
+  background:var(--accent);
+  color:#fff;
+  text-decoration:none;
+  border-radius:25px;
+  margin-top:15px;
+}
+
+/* SERVICES */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--bg-alt);
+  padding:25px;
+  border-radius:15px;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* SKILLS */
+.skill-bar{
+  margin-bottom:20px;
+}
+
+.bar{
+  background:#334155;
+  height:8px;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:0;
+  background:var(--accent);
+}
+
+/* CIRCULAR SKILLS */
+.circles{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.circle-skill{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:conic-gradient(var(--accent) 0%,#334155 0%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.projects img{
+  width:100%;
+  border-radius:15px;
+}
+
+/* CONTACT */
+.contact-box{
+  max-width:600px;
+  margin:auto;
+  background:var(--bg-alt);
+  padding:30px;
+  border-radius:20px;
+}
+
+.contact-box input,
+.contact-box textarea{
+  width:100%;
+  padding:15px;
+  margin-bottom:15px;
+  border:none;
+  border-radius:10px;
+}
+
+.contact-box button{
+  width:100%;
+  padding:18px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+}
+
+ #contact h2 {
+  margin-top: 0;
+  padding-top: 0;
+  text-align: center;
+}
+
+
+nav a.active {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+
+.modal-content{
+  background:var(--bg-alt);
+  padding:20px;
+  border-radius:20px;
+  max-width:500px;
+  text-align:center;
+}
+
+.modal img{
+  width:100%;
+  border-radius:15px;
+}
+
+.close{
+  font-size:30px;
+  cursor:pointer;
+}
+
+.cursor{
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:var(--accent);
+  position:fixed;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:transform .1s ease;
+  z-index:3000;
+}
+.loader{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:5000;
+}
+
+.loader h1{
+  color:var(--accent);
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.4}
+}
+
+/* SOCIAL ICON BASE */
+.social-icon {
+  position: relative;
+  font-size: 26px;
+  color: #25D366;
+  margin-right: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+/* HOVER SCALE */
+.social-icon:hover {
+  transform: scale(1.2);
+}
+
+/* BOUNCE ANIMATION */
+.whatsapp {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+}
+
+/* TOOLTIP */
+.social-icon::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* TOOLTIP ARROW */
+.social-icon::before {
+  content: "";
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #111;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* SHOW TOOLTIP ON HOVER */
+.social-icon:hover::after,
+.social-icon:hover::before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+.whatsapp:hover {
+  animation-play-state: paused;
+}
+
+.social-icon,
+.social-icon:hover,
+.social-icon:focus,
+.social-icon:active {
+  text-decoration: none;
+}
+
+/* EMAIL ICON COLOR */
+.email {
+  color: #ea4335; /* Gmail red */
+  animation: bounce 2s infinite;
+}
+
+/* Pause bounce on hover (clean UX) */
+.email:hover {
+  animation-play-state: paused;
+}
+
+/* REMOVE UNDERLINE COMPLETELY */
+.social-icon,
+.social-icon:hover,
+.social-icon:focus,
+.social-icon:active {
+  text-decoration: none;
+}
+
+.p{
+color:gray;
+font-weight: 17px;
+font-size:  17px;
+}
+
+.testimonials {
+  padding: 80px 8%;
+  background: var(--bg);
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.testimonials .subtitle {
+  color: #94a3b8;
+  margin-bottom: 50px;
+}
+
+.testimonial-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: var(--bg-alt);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: left;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card::before {
+  content: "“";
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  font-size: 80px;
+  color: var(--accent);
+  opacity: 0.15;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.quote {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.author img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.author h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.author span {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.animate-on-scroll.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.footer {
+  background: var(--bg-alt);
+  color: var(--text-color);
+  padding: 60px 8% 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+}
+
+.footer-brand h3 {
+  margin-bottom: 10px;
+}
+
+.footer-brand p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-links h4,
+.footer-social h4 {
+  margin-bottom: 15px;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #00adb5;
+}
+
+/* SOCIAL ICONS */
+.social-icons a {
+  margin-right: 15px;
+  font-size: 1.4rem;
+  color: inherit;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #00adb5;
+  transform: translateY(-5px);
+}
+
+/* BOTTOM */
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 15px;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+.footer .social-icons a {
+  text-decoration: none;
+}
+
+.footer .social-icons a:hover,
+.footer .social-icons a:focus {
+  text-decoration: none;
+}
+
+.projects {
+  padding: 80px 8%;
+  text-align: center;
+}
+
+.project-slider {
+  overflow: hidden;
+  margin-top: 40px;
+}
+
+.project-track {
+  display: flex;
+  gap: 30px;
+  animation: slideProjects 20s linear infinite;
+}
+
+.project-card {
+  min-width: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.project-card img {
+  width: 100%;
+  display: block;
+}
+
+/* ANIMATION */
+@keyframes slideProjects {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Pause on hover */
+.project-slider:hover .project-track {
+  animation-play-state: paused;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="btn">
+  <img src="images/ADI WEB DEVELOPMENT LOGO 2026.png" width="60px">
+  </div>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hamburger" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="home">
+  <div class="home-text">
+    <h1>Hello, I'm Alli</h1>
+    <p>Front-End Web Developer building modern websites.</p>
+    <p>I design and build modern, responsive, and user-friendly websites using</p>
+    <p>HTML5, CSS3, JavaScript, React Framework.</p>
+    <p>I focus on creating clean interfaces, smooth web designs projects</p>
+    <p>interactions, and fast-loading web experiences that bring ideas to life.
+    <div class="p">
+    <br>I enjoy turning complex problems into simple, beautiful solutions and I’m</br>
+    always learning new technologies to improve my skills and deliver better results.</p>
+    </div>
+   <div class="socials">
+   <a href="https://wa.me/2349155086380"
+   target="_blank"
+   class="social-icon whatsapp"
+   data-tooltip="Chat with me on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  </a>
+
+<a href="mailto:allidamolaibrahim@gmail.com"
+   class="social-icon email"
+   data-tooltip="Send me an email">
+  <i class="fas fa-envelope"></i>
+</a>
+
+      
+    <a href="#"><i class="fab fa-github"></i></a>
+    <a href="#"><i class="fab fa-linkedin"></i></a>
+      
+    </div>
+    <a href="images/ADI WEB DEVELOPMENT CV 2026.pdf" download class="btn">Download CV</a>
+
+    <a href="#about" class="btn">More About Me</a>
+  </div>
+
+  <div class="circle">
+    <img src="images/ADI WEB DEVELOPMENT LOGO 2026.png" alt="Me">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+  <p class="about-line">I am a Front-End Web Developer skilled in HTML5, CSS3, JavaScript and React.</p>
+  <p class="about-line">I build modern and responsive websites using well modern user interfaces.</p>
+  <p class="about-line">Focused on clean design and great user experience.</p>
+  </p>
+  <a href="#services" class="btn">Learn More</a>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2>Services</h2>
+  <div class="services">
+    <div class="card">HTML Development</div>
+    <div class="card">CSS Design</div>
+    <div class="card">JavaScript Apps</div>
+    <div class="card">Website Redesign</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+
+  <div class="skill-bar">
+    <p>HTML5 95%</p>
+    <div class="bar"><div class="fill" data-width="95%"></div></div>
+  </div>
+
+  <div class="skill-bar">
+    <p>CSS3 97%</p>
+    <div class="bar"><div class="fill" data-width="97%"></div></div>
+  </div>
+
+  <div class="skill-bar">
+    <p>JavaScript 92%</p>
+    <div class="bar"><div class="fill" data-width="92%"></div></div>
+  </div>
+
+  <div class="skill-bar">
+    <p>React 80%</p>
+    <div class="bar"><div class="fill" data-width="80%"></div></div>
+  </div>
+
+
+
+  <div class="circles">
+    <div class="circle-skill" data-percent="85">Problem Solving</div>
+    <div class="circle-skill" data-percent="90">Communication</div>
+    <div class="circle-skill" data-percent="94">Web design</div>
+    <div class="circle-skill" data-percent="93">Many more...</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <div class="project-slider">
+  <div class="project-track">
+  <div class="project-card">
+  <img src="images/project 1.png" width="100px" height="200px">
+  </div>
+
+  <div class="project-card">
+  <img src="images/project 2.png" width="100px" height="200px">
+  </div>
+
+  <div class="project-card">
+    <img src="images/project 3.png" width="100px" height="200px">
+  </div>
+
+  <div class="project-card">
+    <img src="images/project 4.png" width="100px" height="200px">
+  </div>
+
+  <div class="project-card">
+    <img src="images/project 5.png" width="100px" height="200px">
+  </div>
+  </div>
+</section>
+
+<div class="modal" id="projectModal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <img id="modalImg">
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<div class="cursor"></div>
+<div class="loader">
+  <h1>Loading...</h1>
+</div>
+
+<section id="testimonials" class="testimonials">
+  <h2>What People Say</h2>
+  <p class="subtitle">Feedback from people I’ve worked with</p>
+
+  <div class="testimonial-container">
+
+    <div class="testimonial-card">
+      <p class="quote">
+        “Alli delivered a clean, responsive website exactly as requested.
+        Communication was smooth and the final result exceeded expectations.”
+      </p>
+      <div class="author">
+        <img src="images/P74.jpg" alt="Client">
+        <div>
+          <h4>Olayimika</h4>
+          <span>Business Owner</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="quote">
+        “Very skilled and detail-oriented front-end developer.
+        I was impressed by the animations and mobile responsiveness.”
+      </p>
+      <div class="author">
+        <img src="images/P68.jpg" alt="Client">
+        <div>
+          <h4>Mercy</h4>
+          <span>Product Designer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="quote">
+        “Alli understands user experience and writes clean, maintainable code.
+        Highly recommended for web projects.”
+      </p>
+      <div class="author">
+        <img src="images/L5.png" alt="Client">
+        <div>
+          <h4>Human Tech Development</h4>
+          <span>Startup Founder</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <form class="contact-box" action="https://formspree.io/f/mqekpydn" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+ <footer class="footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h3>ADI-WEB-DEV..</h3>
+      <p>
+        Front-End Web Developer crafting modern, responsive, and
+        user-friendly web experiences.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h4>Connect</h4>
+      <div class="social-icons">
+        <a href="https://wa.me/2349155086380" target="_blank" title="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="mailto:allidamolaibrahim@gmail.com" title="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Damola Ibrahim. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+const ham=document.getElementById("ham");
+const nav=document.getElementById("nav");
+ham.onclick=()=>nav.classList.toggle("active");
+
+document.querySelectorAll(".fill").forEach(bar=>{
+  bar.style.width=bar.dataset.width;
+});
+
+document.querySelectorAll(".circle-skill").forEach(c=>{
+  c.onclick=()=>{
+    const p=c.dataset.percent;
+    c.style.background=`conic-gradient(var(--accent) ${p}%, #334155 ${p}%)`;
+    c.innerHTML=p+"%";
+  }
+});
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 150;
+    if (scrollY >= sectionTop) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(a => {
+    a.classList.remove("active");
+    if (a.getAttribute("href") === `#${current}`) {
+      a.classList.add("active");
+    }
+  });
+});
+
+const modal = document.getElementById("projectModal");
+const modalImg = document.getElementById("modalImg");
+const modalText = document.getElementById("modalText");
+const closeBtn = document.querySelector(".close");
+
+document.querySelectorAll(".projects img").forEach((img, index) => {
+  img.addEventListener("click", () => {
+    modal.style.display = "flex";
+    modalImg.src = img.src;
+    modalText.innerText = "Project " + (index + 1) + " description here.";
+  });
+});
+
+closeBtn.onclick = () => modal.style.display = "none";
+
+const cursor = document.querySelector(".cursor");
+
+document.addEventListener("mousemove", e => {
+  cursor.style.left = e.clientX + "px";
+  cursor.style.top = e.clientY + "px";
+});
+
+window.addEventListener("load", () => {
+  document.querySelector(".loader").style.display = "none";
+});
+
+
+let testimonials = document.querySelectorAll(".testimonial");
+let index = 0;
+
+function showTestimonial() {
+  testimonials.forEach(t => t.classList.remove("active"));
+  testimonials[index].classList.add("active");
+  index = (index + 1) % testimonials.length;
+}
+
+setInterval(showTestimonial, 4000);
+
+
+const elements = document.querySelectorAll(".animate-on-scroll");
+
+window.addEventListener("scroll", () => {
+  elements.forEach(el => {
+    const position = el.getBoundingClientRect().top;
+    const screenHeight = window.innerHeight;
+
+    if (position < screenHeight - 100) {
+      el.classList.add("show");
+    }
+  });
+});
+
+
+</script>
+
+</body>
+</html>
